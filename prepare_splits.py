@@ -10,8 +10,8 @@ from utils.data_loader import load_fashion_data, get_class_distribution, create_
 import pickle
 
 def prepare_splits(
-    csv_path="data/fashion_dataset/styles.csv",
-    images_dir="data/fashion_dataset/images",
+    csv_path="data/fashion-dataset/fashion-dataset/styles.csv",
+    images_dir="data/fashion-dataset/fashion-dataset/images",
     train_size=0.7,
     val_size=0.15,
     test_size=0.15,
@@ -99,7 +99,7 @@ def prepare_splits(
     print(f"   ✅ data/test_split.csv")
     
     # Sauvegarder le LabelEncoder
-    with open('data/label_encoder. pkl', 'wb') as f:
+    with open('data/label_encoder.pkl', 'wb') as f:
         pickle.dump(label_encoder, f)
     print(f"   ✅ data/label_encoder.pkl")
     

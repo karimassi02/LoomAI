@@ -17,8 +17,8 @@ def explore_dataset():
     print("=" * 60)
     
     # Chemins
-    csv_path = "data/fashion_dataset/styles.csv"
-    images_dir = "data/fashion_dataset/images"
+    csv_path = "data/fashion-dataset/fashion-dataset/styles.csv"
+    images_dir = "data/fashion-dataset/fashion-dataset/images"
     
     # Vérifier que les fichiers existent
     if not os.path.exists(csv_path):
@@ -45,8 +45,13 @@ def explore_dataset():
     print(class_dist.head(20))
     
     print(f"\n📈 Total de types différents: {len(class_dist)}")
-    print(f"📈 Type le plus fréquent: {class_dist.index[0]} ({class_dist.iloc[0]} images)")
-    print(f"📈 Type le moins fréquent: {class_dist.index[-1]} ({class_dist.iloc[-1]} images)")
+    
+    if len(class_dist) > 0:
+        print(f"📈 Type le plus fréquent: {class_dist.index[0]} ({class_dist.iloc[0]} images)")
+        print(f"📈 Type le moins fréquent: {class_dist.index[-1]} ({class_dist.iloc[-1]} images)")
+    else:
+        print("⚠️  Aucune donnée disponible pour l'analyse")
+        return
     
     # Visualisation
     plt.figure(figsize=(12, 6))

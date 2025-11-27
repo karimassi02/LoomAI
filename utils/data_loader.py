@@ -85,7 +85,7 @@ def load_fashion_data(csv_path, images_dir):
     
     # Vérifier que les images existent
     df['image_exists'] = df['id'].apply(
-        lambda x: os.path. exists(os.path.join(images_dir, f"{x}. jpg"))
+        lambda x: os.path.exists(os.path.join(images_dir, f"{x}.jpg"))
     )
     
     images_missing = (~df['image_exists']).sum()
